@@ -1,3 +1,34 @@
-.DS_Store
+# Logs
+*.log
+
+# Cache files
+*.cache
+cache/
+Cache/
+**/cache/
+
+
+# Temporary files
+*~
 *.swp
-*.swo
+*.bak
+
+# System junk
+.DS_Store
+
+# Firefox / browser profiles
+.mozilla/
+
+# Large media files 
+Videos/
+Pictures/
+Downloads/
+
+# Build artifacts
+pkg/
+src/
+*.pkg.tar.zst
+
+# Node 
+node_modules/
+__pycache__/
