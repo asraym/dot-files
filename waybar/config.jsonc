@@ -5,7 +5,8 @@
     "spacing": 8,
 
     "modules-left": [
-        "hyprland/workspaces"
+        "hyprland/workspaces",
+        "custom/media"
     ],
 
     "modules-center": [
@@ -66,5 +67,16 @@
             "󰁾",
             "󰂀"
         ]
+    }, 
+
+    "custom/media": {
+        "exec": "~/.config/waybar/scripts/media.sh",
+        "interval": 2,
+        "return-type": "text",
+        "tooltip": true,
+        "max-length": 40,
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
     }
 }
