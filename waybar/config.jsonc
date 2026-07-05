@@ -1,24 +1,82 @@
 {
     "layer": "top",
     "position": "top",
+    "height": 36,
+    "spacing": 8,
 
     "modules-left": [
-        "hyprland/workspaces"
+        "hyprland/workspaces",
+        "custom/media"
     ],
 
-    "modules-right": [
-        "pulseaudio",
+    "modules-center": [
         "clock"
     ],
 
-    "pulseaudio": {
-        "scroll-step": 5,
-        "format": " {volume}%",
-        "format-muted": " muted",
-        "on-click": "pavucontrol"
+    "modules-right": [
+        "custom/network",
+        "pulseaudio",
+        "battery"
+    ],
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "persistent-workspaces": {
+            "*": 5
+        },
+        "format": "{icon}",
+        "format-icons": {
+            "active": "●",
+            "default": "○"
+        }
     },
 
     "clock": {
-        "format": "{:%H:%M}"
+        "format": "{:%H:%M}",
+        "tooltip-format": "<big>{calendar}</big>",
+        "calendar": {
+            "mode": "month"
+        }
+    },
+
+    "custom/network": {
+        "exec": "~/.config/waybar/scripts/network.sh",
+        "interval": 1,
+        "return-type": "text"
+    },
+
+    "pulseaudio": {
+        "scroll-step": 5,
+        "format": "󰕾 {volume}",
+        "format-muted": "󰝟",
+        "on-click": "pavucontrol"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}",
+        "format-charging": "󰂄 {capacity}",
+        "format-icons": [
+            "󰂎",
+            "󰁺",
+            "󰁼",
+            "󰁾",
+            "󰂀"
+        ]
+    }, 
+
+    "custom/media": {
+        "exec": "~/.config/waybar/scripts/media.sh",
+        "interval": 2,
+        "return-type": "text",
+        "tooltip": true,
+        "max-length": 40,
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
     }
 }
